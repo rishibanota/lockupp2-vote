@@ -34,6 +34,16 @@ function timingSafeEqual(a, b) {
   return out === 0;
 }
 
+function challengeOrigin(req) {
+  const origin = (req.headers.get("origin") || "").replace(/\/+$/, "");
+  if (origin) return origin;
+  const referer = req.headers.get("referer") || "";
+  if (referer) {
+    try { return new URL(referer).origin; } catch {}
+  }
+  return new URL(req.url).origin;
+}
+
 function allowedOrigins(env) {
   return new Set(String(env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim().replace(/\/+$/, "")).filter(Boolean));
 }
@@ -67,10 +77,14 @@ function checkOrigin(req, env) {
   if (!ua || ua.length < 15 || BOT_UAS.test(ua)) return false;
   const origin = (req.headers.get("origin") || "").replace(/\/+$/, "");
   const referer = req.headers.get("referer") || "";
-  const allowed = allowedOrigins(env);
-  if (!allowed.has(origin)) return false;
-  if (referer && ![...allowed].some(o => referer === o || referer.startsWith(o + "/"))) return false;
+  const sfs = req.headers.get("sec-fetch-site") || "";
   const sfm = req.headers.get("sec-fetch-mode") || "";
+  const allowed = allowedOrigins(env);
+  const sameOriginGetOk = !origin && req.method === "GET" && (
+    sfs === "same-origin" || (referer && [...allowed].some(o => referer === o || referer.startsWith(o + "/")))
+  );
+  if (!allowed.has(origin) && !sameOriginGetOk) return false;
+  if (referer && ![...allowed].some(o => referer === o || referer.startsWith(o + "/"))) return false;
   if (sfm && sfm !== "cors") return false;
   return true;
 }
@@ -127,7 +141,7 @@ export default {
       if (!checkOrigin(req, env)) return json({ error: "Vote directly from the website" }, 403, ns);
       const ip = req.headers.get("cf-connecting-ip") || "unknown";
       const uaH = (await sha256Hex(req.headers.get("user-agent") || "")).slice(0, 16);
-      const origin = (req.headers.get("origin") || "").replace(/\/+$/, "");
+      const origin = challengeOrigin(req);
       const nonceBytes = new Uint8Array(10);
       crypto.getRandomValues(nonceBytes);
       const nonce = [...nonceBytes].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -176,7 +190,7 @@ export default {
       if (usedNonces.size > 5000) for (const [k, v] of usedNonces) if (v < now) usedNonces.delete(k);
       if (usedNonces.has(ch.nonce)) return json({ error: "Please retry" }, 403, ns);
       const uaH = (await sha256Hex(req.headers.get("user-agent") || "")).slice(0, 16);
-      const origin = (req.headers.get("origin") || "").replace(/\/+$/, "");
+      const origin = challengeOrigin(req);
       const expected = await hmacHex(env.CHALLENGE_SECRET, `${ip}|${uaH}|${origin}|${ch.nonce}|${exp}|${POW_DIFFICULTY}`);
       if (!timingSafeEqual(String(ch.sig), expected)) return json({ error: "Please retry" }, 403, ns);
       if (!(await sha256Hex(`${ch.nonce}:${ch.solution}`)).startsWith("0".repeat(POW_DIFFICULTY))) return json({ error: "Please retry" }, 403, ns);

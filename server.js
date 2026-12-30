@@ -333,12 +333,18 @@ function isWebsiteRequest(req, requireOrigin = true) {
   const secFetchSite = String(req.headers["sec-fetch-site"] || "");
   const secFetchMode = String(req.headers["sec-fetch-mode"] || "");
   const localOrigins = [`http://localhost:${PORT}`, ...(IS_PROD ? [] : [`http://127.0.0.1:${PORT}`])];
+  const trustedPrefixes = [...ALLOWED_ORIGINS, ...localOrigins];
   const originAllowed = isAllowedOrigin(origin);
   // Allow empty Referer for privacy browsers (Brave/DuckDuckGo/WebViews) when Origin is valid!
-  const refererAllowed = !referer || [...ALLOWED_ORIGINS, ...localOrigins].some(o => referer === o || referer.startsWith(o + "/"));
+  const refererAllowed = !referer || trustedPrefixes.some(o => referer === o || referer.startsWith(o + "/"));
+  // Browsers omit Origin on same-origin GET fetch(); trust same-origin via Sec-Fetch-Site or Referer!
+  const sameOriginGetOk = !origin && req.method === "GET" && (
+    secFetchSite === "same-origin" ||
+    (referer && trustedPrefixes.some(o => referer === o || referer.startsWith(o + "/")))
+  );
 
   if (IS_PROD) {
-    if (requireOrigin && !originAllowed) return { ok: false, reason: "Vote directly from the website" };
+    if (requireOrigin && !originAllowed && !sameOriginGetOk) return { ok: false, reason: "Vote directly from the website" };
     if (!refererAllowed) return { ok: false, reason: "Vote directly from the website" };
     if (secFetchMode && secFetchMode !== "cors") return { ok: false, reason: "Vote directly from the website" };
     if (secFetchSite && !["cross-site", "same-origin", "same-site"].includes(secFetchSite)) {
@@ -359,10 +365,22 @@ function evictExpiredNonces(now) {
   }
 }
 
+function challengeOrigin(req) {
+  const origin = String(req.headers.origin || "").replace(/\/+$/, "");
+  if (origin) return origin;
+  const referer = String(req.headers.referer || "");
+  if (referer) {
+    try { return new URL(referer).origin; } catch {}
+  }
+  const host = String(req.headers.host || "");
+  if (host) return `${req.headers["x-forwarded-proto"] === "https" || IS_PROD ? "https" : "http"}://${host}`;
+  return [...ALLOWED_ORIGINS][0] || `http://localhost:${PORT}`;
+}
+
 function makeChallenge(req) {
   const ip = clientIp(req);
   const uaH = hash(String(req.headers["user-agent"] || "")).slice(0, 16);
-  const origin = String(req.headers.origin || "").replace(/\/+$/, "");
+  const origin = challengeOrigin(req);
   const nonce = crypto.randomBytes(10).toString("hex");
   const exp = Date.now() + CHALLENGE_TTL_MS;
   const payload = `${ip}|${uaH}|${origin}|${nonce}|${exp}|${POW_DIFFICULTY}`;
@@ -378,7 +396,7 @@ function verifyChallenge(ch, req) {
   if (usedNonces.has(ch.nonce)) return false;
   if (typeof ch.solution !== "string" && typeof ch.solution !== "number") return false;
   const uaH = hash(String(req.headers["user-agent"] || "")).slice(0, 16);
-  const origin = String(req.headers.origin || "").replace(/\/+$/, "");
+  const origin = challengeOrigin(req);
   const payload = `${clientIp(req)}|${uaH}|${origin}|${ch.nonce}|${exp}|${POW_DIFFICULTY}`;
   const a = Buffer.from(String(ch.sig));
   const b = Buffer.from(sign(payload));

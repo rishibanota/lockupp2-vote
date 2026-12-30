@@ -97,7 +97,14 @@ async function run() {
     check("short token -> 400", (await badPost(stdHeaders, JSON.stringify({ votes: { faisu: 1 }, voterToken: "abc" }))).status === 400);
     check("bad event -> 400", (await badPost(stdHeaders, JSON.stringify({ event: "drop table", votes: { faisu: 1 }, voterToken: "tok_12345678" }))).status === 400);
 
-    // 5. Privacy-browser happy path (EMPTY Referer, valid Origin + PoW)
+    // 5. Same-origin GET /api/challenge (no Origin!) -> POST /api/vote (with Origin!) + replay check
+    const soChRes = await fetch(`${BASE}/api/challenge`, { headers: { "User-Agent": GOOD_UA, "Sec-Fetch-Site": "same-origin", "Sec-Fetch-Mode": "cors", Referer: `${ORIGIN}/` } });
+    check("challenge 200 (same-origin GET, no Origin)", soChRes.status === 200);
+    const soCh = solve(await soChRes.json());
+    const soVoteRes = await badPost(stdHeaders, JSON.stringify({ event: "lockupp-s2", votes: { uorfi: 1 }, voterToken: "tok_so_1234567", challenge: soCh, website: "" }));
+    check("same-origin vote 200 (GET no-Origin -> POST with-Origin)", soVoteRes.status === 200);
+    const noOrigPost = await badPost({ "User-Agent": GOOD_UA, "Content-Type": "application/json", "Sec-Fetch-Site": "same-origin" }, JSON.stringify({ votes: { faisu: 1 }, voterToken: "tok_12345678" }));
+    check("POST without Origin -> 403", noOrigPost.status === 403);
     const chRes = await fetch(`${BASE}/api/challenge`, { headers: { "User-Agent": GOOD_UA, Origin: ORIGIN } });
     check("challenge 200 (empty Referer)", chRes.status === 200);
     const ch = solve(await chRes.json());
