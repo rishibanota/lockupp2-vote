@@ -44,7 +44,7 @@ function nativeSlot(isXml = false) {
 
 function cfgForAssets(prefix) {
   const copy = JSON.parse(JSON.stringify(cfg));
-  copy.contestants = copy.contestants.map(c => ({ ...c, photo: `${prefix}${c.photo}?v=2` }));
+  copy.contestants = copy.contestants.map(c => ({ ...c, photo: `${prefix}${c.photo}?v=3` }));
   return copy;
 }
 
@@ -132,6 +132,8 @@ function pageMain(p) {
       <h2>Privacy Policy</h2>
       <p>We do not require login, email, phone number, or personal details. To deter automated spam, the backend stores a salted SHA-256 hash of the request IP, user-agent, and a random browser-local voter token. Logs are pruned automatically after 7 days.</p>
       <p>Third-party advertising partners (such as Adsterra) may set cookies or use device signals to serve relevant ads according to their own privacy policies.</p>
+      <h2>Image Credits (CC BY 3.0)</h2>
+      <p>Portraits for <strong>Mr Faisu</strong>, <strong>Uorfi Javed</strong>, <strong>Avinash Mishra</strong>, and <strong>Rakhi Sawant</strong> via Wikimedia Commons, courtesy of <strong>Bollywood Hungama</strong> (CC BY 3.0, cropped to head &amp; shoulders). Portrait for <strong>Abhishek Malhan</strong> via Wikimedia Commons, courtesy of <strong>BTown Ki Billi</strong> (CC BY 3.0, cropped). Stylized dossier plates are used for Rajat Dalal, Siwet Tomar, and Kashish Kapoor pending freely licensed photos.</p>
       <h2>Contact</h2>
       <p>For takedowns, corrections, or cast updates once the official lineup drops, reach out via the social account sharing this poll.</p>
     </section>`;
@@ -178,7 +180,7 @@ function pageMain(p) {
 }
 
 function buildStaticPage(p) {
-  const ogImg = `${ASSET_BASE}/assets/og-image.png?v=2`;
+  const ogImg = `${ASSET_BASE}/assets/og-image.png?v=3`;
   const popTag = ADS.popunder ? `<script data-cfasync="false" src="${ADS.popunder}"></script>` : "";
   const socialTag = ADS.socialBar ? `<script>if(!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)){var sb=document.createElement('script');sb.setAttribute('data-cfasync','false');sb.src='${ADS.socialBar}';document.body.appendChild(sb);}</script>` : "";
   const inlinedCfg = JSON.stringify(cfgForAssets(p.prefix));
@@ -317,9 +319,9 @@ const bloggerXml = `<?xml version="1.0" encoding="UTF-8" ?>
 <meta content='website' property='og:type'/>
 <meta content='Kalesh Patrika · Lock Upp 2 Live Fan Ballot' property='og:title'/>
 <meta content='Tap +1 for Mr Faisu, Uorfi Javed, Rajat Dalal, Abhishek Malhan, Siwet, Avinash, Rakhi or Kashish!' property='og:description'/>
-<meta expr:content='&quot;${ASSET_BASE}/assets/og-image.png?v=2&quot;' property='og:image'/>
+<meta expr:content='&quot;${ASSET_BASE}/assets/og-image.png?v=3&quot;' property='og:image'/>
 <meta content='summary_large_image' name='twitter:card'/>
-<meta expr:content='&quot;${ASSET_BASE}/assets/og-image.png?v=2&quot;' name='twitter:image'/>
+<meta expr:content='&quot;${ASSET_BASE}/assets/og-image.png?v=3&quot;' name='twitter:image'/>
 <link href='https://fonts.googleapis.com/css2?family=Anton&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap' rel='stylesheet'/>
 ${ADS.popunder ? `<script data-cfasync='false' src='${ADS.popunder}'></script>` : ""}
 <b:skin><![CDATA[
