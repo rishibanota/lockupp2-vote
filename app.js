@@ -167,19 +167,18 @@
     if (!node) return;
     const diff = PREMIERE_MS - Date.now();
     if (diff <= 0) {
-      node.textContent = lang === "hi" ? "शो शुरू!" : "LIVE NOW";
+      node.textContent = lang === "hi" ? "शो शुरू" : "AIRING NOW";
       return;
     }
     const d = Math.floor(diff / 86_400_000);
     const h = Math.floor((diff % 86_400_000) / 3_600_000);
     const m = Math.floor((diff % 3_600_000) / 60_000);
-    const s = Math.floor((diff % 60_000) / 1000);
-    node.textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+    node.textContent = `${d}D ${String(h).padStart(2, "0")}H ${String(m).padStart(2, "0")}M`;
   }
 
   function updateLangUI() {
     const btn = document.getElementById("lang-toggle");
-    if (btn) btn.textContent = lang === "hi" ? "English" : "हिंदी";
+    if (btn) btn.textContent = lang === "hi" ? "EN" : "हिं";
     const h1 = document.getElementById("page-title");
     if (h1 && EV_CFG.title && EV_CFG.titleHi) h1.textContent = lang === "hi" ? EV_CFG.titleHi : EV_CFG.title;
     const ctaText = lang === "hi" ? (EV_CFG.ctaHi || EV_CFG.cta) : EV_CFG.cta;
@@ -418,12 +417,12 @@
     const row = el("div", "row");
     row.dataset.rowId = c.id;
 
-    const rank = el("div", "rank", "#1");
+    const rank = el("div", "rank", "01");
     const img = document.createElement("img");
     img.src = c.photo;
     img.alt = c.name;
-    img.width = 46;
-    img.height = 54;
+    img.width = 54;
+    img.height = 63;
     img.loading = "lazy";
     img.decoding = "async";
 
@@ -431,21 +430,22 @@
     const nameLine = el("div", "name-line");
     const name = el("span", "name", c.name);
     const hi = el("span", "hi-name", c.hi || "");
-    const statusTag = el("span", "tag-rumor", c.status || "Rumored");
     const pill = el("span", "pill", "");
     pill.hidden = true;
-    nameLine.append(name, hi, statusTag, pill);
+    nameLine.append(name, hi, pill);
+
+    const roleLine = el("div", "role-line", `${c.role || "Contestant"} · ${c.status || "Rumored"}`);
 
     const meta = el("div", "meta-line");
     const countB = el("b", "", "0");
-    const metaRest = document.createTextNode(" votes");
+    const metaRest = document.createTextNode(" votes · 0.0%");
     meta.append(countB, metaRest);
 
     const track = el("div", "bar-track");
     const fill = el("div", "bar-fill");
     fill.style.width = "0%";
     track.appendChild(fill);
-    info.append(nameLine, meta, track);
+    info.append(nameLine, roleLine, meta, track);
 
     const btn = el("button", "vote-btn", lang === "hi" ? (EV_CFG.ctaHi || EV_CFG.cta) : EV_CFG.cta);
     btn.type = "button";
@@ -485,7 +485,7 @@
       const movedUp = orderChanged && i < oldRank;
 
       refs.row.className = `row${i === 0 ? " leader" : ""}${n ? " yours" : ""}${movedUp ? " moved-up" : ""}`;
-      refs.rank.textContent = `#${i + 1}`;
+      refs.rank.textContent = String(i + 1).padStart(2, "0");
       if (n) { refs.pill.hidden = false; refs.pill.textContent = `+${n}`; }
       else { refs.pill.hidden = true; }
       refs.countB.textContent = c.votes.toLocaleString("en-IN");
@@ -584,7 +584,9 @@
         return side;
       };
 
-      grid.append(makeSide(l, lv, lp), el("div", "vs-badge", "VS"), makeSide(r, rv, rp));
+      const vsCol = el("div", "vs-col");
+      vsCol.appendChild(el("div", "vs-badge", "VS"));
+      grid.append(makeSide(l, lv, lp), vsCol, makeSide(r, rv, rp));
       card.appendChild(grid);
       const bar = el("div", "battle-bar");
       const bl = el("div", "battle-bar-l"); bl.style.width = `${lp}%`;
@@ -608,80 +610,103 @@
     const W = 1080, H = 1350;
     canvas.width = W; canvas.height = H;
 
-    // Background gradient
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#1c1410");
-    bg.addColorStop(0.5, "#111118");
-    bg.addColorStop(1, "#0b0b10");
-    ctx.fillStyle = bg;
+    // Warm newsprint background
+    ctx.fillStyle = "#f3efe6";
     ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(17,16,14,0.06)";
+    for (let y = 12; y < H; y += 22) {
+      for (let x = 12; x < W; x += 22) ctx.fillRect(x, y, 2, 2);
+    }
 
-    // Subtle jail bars
-    ctx.fillStyle = "rgba(245,158,11,0.06)";
-    for (let x = 60; x < W; x += 120) ctx.fillRect(x, 0, 14, H);
+    // Double broadsheet frame
+    ctx.strokeStyle = "#11100e";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+    ctx.lineWidth = 3;
+    ctx.strokeRect(40, 40, W - 80, H - 80);
 
-    // Accent bar
-    ctx.fillStyle = "#f59e0b";
-    ctx.fillRect(0, 0, W, 18);
+    // Top masthead bar
+    ctx.fillStyle = "#11100e";
+    ctx.fillRect(40, 40, W - 80, 90);
+    ctx.fillStyle = "#f3efe6";
+    ctx.font = "900 44px Anton, Impact, sans-serif";
+    ctx.fillText("KALESH PATRIKA", 72, 102);
+    ctx.fillStyle = "#ffe500";
+    ctx.font = "700 24px 'IBM Plex Mono', monospace";
+    ctx.textAlign = "right";
+    ctx.fillText("UNOFFICIAL FAN BALLOT", W - 72, 95);
+    ctx.textAlign = "left";
 
-    // Header
-    ctx.fillStyle = "#f59e0b";
-    ctx.font = "800 32px Inter, system-ui, sans-serif";
-    ctx.fillText("UNOFFICIAL LIVE FAN POLL", 80, 118);
-    ctx.fillStyle = "#f4f4f6";
-    ctx.font = "900 76px Inter, system-ui, sans-serif";
-    ctx.fillText("LOCK UPP 2", 80, 210);
-    ctx.fillStyle = "#a1a1b5";
-    ctx.font = "600 36px Inter, system-ui, sans-serif";
-    ctx.fillText("Control Ya Kalesh · Top 5 Live Standings", 80, 268);
+    // Headline
+    ctx.fillStyle = "#c4161c";
+    ctx.font = "700 24px 'IBM Plex Mono', monospace";
+    ctx.fillText("LOCK UPP 2: CONTROL YA KALESH", 76, 190);
+    ctx.fillStyle = "#11100e";
+    ctx.font = "900 84px Anton, Impact, sans-serif";
+    ctx.fillText("TOP 5 STANDINGS", 76, 276);
+    ctx.fillStyle = "#11100e";
+    ctx.fillRect(76, 298, W - 152, 6);
 
-    // Bars for Top 5
     const top5 = rows.slice(0, 5);
     const maxV = Math.max(1, top5[0] ? top5[0].votes : 1);
     top5.forEach((c, i) => {
-      const y = 360 + i * 162;
-      ctx.fillStyle = i === 0 ? "rgba(245,158,11,0.16)" : "rgba(24,24,34,0.92)";
-      ctx.strokeStyle = i === 0 ? "#f59e0b" : "#2f2f40";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(72, y, W - 144, 134, 22);
-      ctx.fill();
-      ctx.stroke();
+      const y = 336 + i * 162;
+      ctx.fillStyle = i === 0 ? "#fff8c4" : "#fcfaf4";
+      ctx.fillRect(76, y, W - 152, 138);
+      ctx.strokeStyle = "#11100e";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(76, y, W - 152, 138);
+      // Hard offset stamp shadow
+      ctx.fillStyle = "#11100e";
+      ctx.fillRect(84, y + 138, W - 152, 8);
+      ctx.fillRect(W - 76, y + 8, 8, 138);
 
-      ctx.fillStyle = i === 0 ? "#f59e0b" : "#76768c";
-      ctx.font = "900 44px Inter, system-ui, sans-serif";
-      ctx.fillText(`#${i + 1}`, 108, y + 66);
+      ctx.fillStyle = i === 0 ? "#c4161c" : "#4e493f";
+      ctx.font = "900 58px Anton, Impact, sans-serif";
+      ctx.fillText(String(i + 1).padStart(2, "0"), 104, y + 88);
 
-      ctx.fillStyle = "#f4f4f6";
-      ctx.font = "800 40px Inter, system-ui, sans-serif";
-      ctx.fillText(c.name, 200, y + 60);
+      ctx.fillStyle = "#11100e";
+      ctx.font = "700 44px 'Space Grotesk', system-ui, sans-serif";
+      ctx.fillText(c.name, 198, y + 62);
 
       const pct = total > 0 ? ((c.votes / total) * 100).toFixed(1) : "0.0";
-      ctx.fillStyle = "#f59e0b";
-      ctx.font = "800 32px Inter, system-ui, sans-serif";
+      ctx.fillStyle = i === 0 ? "#c4161c" : "#11100e";
+      ctx.font = "700 32px 'IBM Plex Mono', monospace";
       ctx.textAlign = "right";
       ctx.fillText(`${pct}%`, W - 108, y + 58);
-      ctx.fillStyle = "#a1a1b5";
-      ctx.font = "600 26px Inter, system-ui, sans-serif";
-      ctx.fillText(`${c.votes.toLocaleString("en-IN")} votes`, W - 108, y + 96);
+      ctx.fillStyle = "#4e493f";
+      ctx.font = "600 22px 'IBM Plex Mono', monospace";
+      ctx.fillText(`${c.votes.toLocaleString("en-IN")} VOTES`, W - 108, y + 94);
       ctx.textAlign = "left";
 
-      // Bar
-      const bx = 200, bw = W - 430;
-      ctx.fillStyle = "#262636";
-      ctx.fillRect(bx, y + 86, bw, 16);
-      ctx.fillStyle = i === 0 ? "#f59e0b" : (c.accent || "#38bdf8");
-      ctx.fillRect(bx, y + 86, bw * (total > 0 ? c.votes / maxV : 0), 16);
+      // Sharp bar
+      const bx = 198, bw = W - 450;
+      ctx.fillStyle = "#e7e0d2";
+      ctx.fillRect(bx, y + 88, bw, 20);
+      ctx.strokeStyle = "#11100e";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx, y + 88, bw, 20);
+      if (total > 0 && c.votes > 0) {
+        ctx.fillStyle = i === 0 ? "#c4161c" : "#11100e";
+        ctx.fillRect(bx, y + 88, bw * (c.votes / maxV), 20);
+      }
     });
 
-    // Footer
+    // Footer tear-sheet strip
     const ist = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-    ctx.fillStyle = "#76768c";
-    ctx.font = "600 28px Inter, system-ui, sans-serif";
-    ctx.fillText(`Updated: ${ist} IST  ·  Total Votes: ${total.toLocaleString("en-IN")}`, 80, 1220);
-    ctx.fillStyle = "#f59e0b";
-    ctx.font = "800 30px Inter, system-ui, sans-serif";
-    ctx.fillText(`Vote free: ${SHARE_URL.replace(/^https?:\/\//, "").replace(/\/$/, "")}`, 80, 1272);
+    ctx.fillStyle = "#ffe500";
+    ctx.fillRect(76, 1178, W - 152, 76);
+    ctx.strokeStyle = "#11100e";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(76, 1178, W - 152, 76);
+    ctx.fillStyle = "#11100e";
+    ctx.font = "700 28px 'IBM Plex Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(`VOTE: ${SHARE_URL.replace(/^https?:\/\//, "").replace(/\/$/, "")}`, W / 2, 1226);
+    ctx.fillStyle = "#4e493f";
+    ctx.font = "600 20px 'IBM Plex Mono', monospace";
+    ctx.fillText(`UPDATED ${ist.toUpperCase()} IST  ·  TOTAL ${total.toLocaleString("en-IN")} VOTES`, W / 2, 1286);
+    ctx.textAlign = "left";
     updateShareLinks();
   }
 

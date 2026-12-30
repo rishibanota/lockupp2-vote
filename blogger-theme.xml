@@ -5,271 +5,618 @@
 <meta charset='UTF-8'/>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
 <b:include data='blog' name='all-head-content'/>
-<title>Lock Upp 2 Voting Poll Live · Control Ya Kalesh | Fans ka Kalesh</title>
+<title>Kalesh Patrika · Lock Upp 2 Voting Poll Live | Control Ya Kalesh</title>
 <meta content='Vote live in the unofficial Lock Upp 2: Control Ya Kalesh fan poll! Which rumored star MUST enter on 16 Jan 2027?' name='description'/>
-<meta content='#0f0f14' name='theme-color'/>
+<meta content='#f3efe6' name='theme-color'/>
 <meta content='website' property='og:type'/>
-<meta content='Lock Upp 2 · Control Ya Kalesh Live Fan Poll' property='og:title'/>
+<meta content='Kalesh Patrika · Lock Upp 2 Live Fan Ballot' property='og:title'/>
 <meta content='Tap +1 for Mr Faisu, Uorfi Javed, Rajat Dalal, Abhishek Malhan, Siwet, Avinash, Rakhi or Kashish!' property='og:description'/>
-<meta expr:content='&quot;https://lockupp2-vote.onrender.com/assets/og-image.png&quot;' property='og:image'/>
+<meta expr:content='&quot;https://lockupp2-vote.onrender.com/assets/og-image.png?v=2&quot;' property='og:image'/>
 <meta content='summary_large_image' name='twitter:card'/>
-<meta expr:content='&quot;https://lockupp2-vote.onrender.com/assets/og-image.png&quot;' name='twitter:image'/>
+<meta expr:content='&quot;https://lockupp2-vote.onrender.com/assets/og-image.png?v=2&quot;' name='twitter:image'/>
+<link href='https://fonts.googleapis.com/css2?family=Anton&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap' rel='stylesheet'/>
 
 <b:skin><![CDATA[
 :root {
-  --bg: #0f0f14;
-  --surface: #181822;
-  --surface-2: #20202e;
-  --ink: #f4f4f6;
-  --muted: #a1a1b5;
-  --dim: #76768c;
-  --line: #2a2a38;
-  --accent: #f59e0b;
-  --accent-ink: #12100a;
-  --accent-bg: rgba(245, 158, 11, 0.12);
-  --danger: #ef4444;
-  --danger-bg: rgba(239, 68, 68, 0.12);
-  --radius: 14px;
+  --paper: #f3efe6;
+  --paper-2: #e7e0d2;
+  --paper-hi: #fff8c4;
+  --ink: #11100e;
+  --ink-soft: #4e493f;
+  --ink-faint: #6e685c;
+  --rule: #11100e;
+  --rule-light: #c5bcab;
+  --red: #c4161c;
+  --yellow: #ffe500;
+  --white: #fcfaf4;
+  --font-display: "Anton", "Impact", "Arial Narrow", "Liberation Sans Narrow", sans-serif;
+  --font-body: "Space Grotesk", "Roboto", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; padding: 0; overflow-x: hidden; }
 body {
   min-height: 100vh;
-  background: radial-gradient(circle at 80% 0%, #241914 0%, var(--bg) 42%);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(17, 16, 14, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(17, 16, 14, 0.03) 1px, transparent 0);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
   color: var(--ink);
-  font: 15px/1.45 "Inter", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 15px/1.42 var(--font-body);
 }
 
 a { color: inherit; text-decoration: none; }
 
-.topbar {
-  position: sticky; top: 0; z-index: 30;
-  background: rgba(15, 15, 20, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+/* ---- Newspaper Masthead ---- */
+.masthead {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 12px 0;
 }
-.topbar-inner {
-  max-width: 720px; margin: 0 auto; padding: 10px 14px;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+.mast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 3px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font: 600 10.5px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
-.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; letter-spacing: 0.02em; }
-.brand-dot {
-  width: 9px; height: 9px; border-radius: 999px; background: var(--danger);
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25); flex: none;
+.mast-left { white-space: nowrap; }
+.mast-stamp {
+  background: var(--red);
+  color: var(--white);
+  padding: 3px 6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 .lang-btn {
-  padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line);
-  background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; font-weight: 700;
-  cursor: pointer; white-space: nowrap;
+  appearance: none;
+  background: transparent;
+  border: 1.5px solid var(--rule);
+  padding: 4px 8px;
+  color: var(--ink);
+  font: 700 11px/1 var(--font-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
 }
-.lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+.lang-btn:hover, .lang-btn:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  outline: none;
+}
 
+.mast-brand-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0 8px;
+  border-bottom: 3px solid var(--rule);
+}
+.mast-brand {
+  font: 400 clamp(24px, 7.2vw, 38px)/0.95 var(--font-display);
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.mast-tag {
+  font: 600 10.5px/1.2 var(--font-mono);
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  flex: none;
+}
+
+/* Sharp black ticker strip */
+.ticker {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 7px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font: 600 11px/1.2 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 3px solid var(--red);
+}
+.ticker-accent { color: var(--yellow); }
+.ticker strong { color: var(--white); font-variant-numeric: tabular-nums; }
+
+/* Folder-divider tabs (sharp 0px edges, NO pills!) */
 .nav-tabs {
-  max-width: 720px; margin: 0 auto; padding: 0 10px 10px;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 3px solid var(--rule);
+  background: var(--paper-2);
 }
 .nav-tab {
-  text-align: center; padding: 8px 4px; border-radius: 10px;
-  font-size: 12px; font-weight: 700; color: var(--muted);
-  border: 1px solid transparent; background: transparent;
-  transition: background .15s, color .15s, border-color .15s;
+  text-align: center;
+  padding: 11px 4px;
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-right: 1.5px solid var(--rule);
 }
-.nav-tab:hover { color: var(--ink); background: var(--surface); }
-.nav-tab.active { color: var(--accent); background: var(--accent-bg); border-color: rgba(245, 158, 11, 0.35); }
-
-.wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 44px; }
-
-.disclaimer-bar {
-  display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
-  padding: 7px 12px; border-radius: 999px; margin: 0 auto 16px; width: fit-content; max-width: 100%;
-  background: var(--surface); border: 1px solid var(--line);
-  font-size: 11px; color: var(--muted); font-weight: 600; text-align: center;
+.nav-tab:last-child { border-right: 0; }
+.nav-tab:hover { color: var(--ink); background: var(--white); }
+.nav-tab.active {
+  background: var(--ink);
+  color: var(--yellow);
 }
-.disclaimer-bar strong { color: var(--accent); }
 
-header.hero { text-align: center; margin-bottom: 16px; }
-.kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; }
-h1 { font-size: clamp(26px, 6.8vw, 38px); margin: 6px 0 6px; letter-spacing: -0.025em; line-height: 1.1; }
-.sub { color: var(--muted); margin: 0 auto; font-size: 13px; max-width: 520px; }
+/* ---- Main Column ---- */
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 12px 36px;
+}
 
-.pulse-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 14px;
+header.hero {
+  border-bottom: 2px solid var(--rule);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
 }
-.pulse-card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-  padding: 11px 12px; text-align: center;
+.kicker {
+  display: inline-block;
+  font: 700 11px/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  margin-bottom: 8px;
 }
-.pulse-label { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--dim); text-transform: uppercase; }
-.pulse-val { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 3px; font-variant-numeric: tabular-nums; }
-.pulse-val.accent { color: var(--accent); }
+h1 {
+  font: 400 clamp(38px, 11vw, 66px)/0.94 var(--font-display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 56ch;
+}
 
-.momentum {
-  background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.08));
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  border-radius: 12px; padding: 10px 12px; margin-bottom: 14px;
-  font-size: 13px; font-weight: 600; color: var(--ink); text-align: center;
+/* Live editorial lead line (NO gradient box!) */
+.lead-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  background: var(--yellow);
+  border: 2px solid var(--rule);
+  font: 700 12px/1.3 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
 }
+.lead-line::before {
+  content: "LIVE";
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 2px 5px;
+  font-size: 10px;
+  flex: none;
+}
+
 .status-banner {
-  background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45);
-  color: #fecaca; border-radius: 10px; padding: 8px 12px; margin-bottom: 12px;
-  font-size: 12px; font-weight: 600; text-align: center;
+  background: var(--red);
+  color: var(--white);
+  border: 2px solid var(--rule);
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  font: 700 12px/1.3 var(--font-mono);
+  text-transform: uppercase;
 }
 .status-banner[hidden] { display: none; }
 
+/* ---- Editorial Column Header ---- */
+.board-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 2px;
+  border-top: 3px solid var(--rule);
+  border-bottom: 1.5px solid var(--rule);
+  font: 700 10px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---- Ballot Rows (stark broadsheet, NO nested rounded boxes!) ---- */
 .board {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); overflow: hidden; position: relative;
+  border-bottom: 3px solid var(--rule);
+  position: relative;
 }
 .row {
-  display: grid; grid-template-columns: 30px 46px 1fr auto; align-items: center; gap: 11px;
-  padding: 12px 12px; border-bottom: 1px solid var(--line); background: var(--surface);
-  will-change: transform; transition: background .2s ease;
+  display: grid;
+  grid-template-columns: 32px 54px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 6px;
+  border-bottom: 1.5px solid var(--rule);
+  background: var(--paper);
+  will-change: transform;
+  transition: background 0.15s ease;
 }
 .row:last-child { border-bottom: 0; }
-.row.leader { background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), var(--surface) 75%); }
-.row.yours { box-shadow: inset 3px 0 0 var(--accent); }
-.row.moved-up { z-index: 2; box-shadow: inset 3px 0 0 var(--accent), 0 8px 20px rgba(0, 0, 0, 0.4); }
-
-.rank { font-size: 15px; font-weight: 800; color: var(--dim); text-align: center; font-variant-numeric: tabular-nums; }
-.row.leader .rank { color: var(--accent); }
-.row img {
-  width: 46px; height: 54px; object-fit: cover; border-radius: 9px;
-  border: 1px solid var(--line); background: var(--surface-2); flex: none;
+.row.leader {
+  background: var(--paper-hi);
 }
+.row.yours {
+  box-shadow: inset 5px 0 0 var(--red);
+  padding-left: 11px;
+}
+.row.moved-up {
+  z-index: 2;
+  background: var(--yellow);
+}
+
+.rank {
+  font: 400 26px/1 var(--font-display);
+  color: var(--ink-faint);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.row.leader .rank {
+  color: var(--red);
+}
+.row img {
+  width: 54px;
+  height: 63px;
+  object-fit: cover;
+  display: block;
+  border: 2px solid var(--rule);
+  background: var(--paper-2);
+  flex: none;
+}
+
 .info { min-width: 0; }
-.name-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.name { font-weight: 800; font-size: 14px; color: var(--ink); }
-.hi-name { font-size: 12px; color: var(--muted); font-weight: 500; }
-.tag-rumor {
-  font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
-  padding: 1px 6px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
+.name-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.name {
+  font: 700 16px/1.15 var(--font-body);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.hi-name {
+  font: 500 12px/1.2 var(--font-body);
+  color: var(--ink-soft);
+}
+.role-line {
+  margin-top: 2px;
+  font: 600 10.5px/1.2 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
 }
 .pill {
-  font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
-  background: var(--accent); color: var(--accent-ink);
+  display: inline-block;
+  font: 700 10px/1 var(--font-mono);
+  padding: 2px 4px;
+  background: var(--ink);
+  color: var(--yellow);
+  margin-left: 4px;
 }
-.meta-line { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
-.meta-line b { color: var(--ink); }
+.meta-line {
+  margin-top: 4px;
+  font: 600 11.5px/1.2 var(--font-mono);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.meta-line b { color: var(--ink); font-weight: 700; }
+
 .bar-track {
-  margin-top: 5px; height: 4px; border-radius: 999px; background: var(--surface-2); overflow: hidden;
+  margin-top: 5px;
+  height: 6px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  overflow: hidden;
 }
-.bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s ease; }
-.evict .bar-fill { background: var(--danger); }
+.bar-fill {
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.25s ease;
+}
+.row.leader .bar-fill { background: var(--red); }
+.evict .bar-fill { background: var(--red); }
 
+/* Tactile rubber-stamp button */
 .vote-btn {
-  min-height: 44px; padding: 0 12px; border-radius: 10px;
-  border: 1px solid rgba(245, 158, 11, 0.45); background: var(--surface-2); color: var(--ink);
-  font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
-  transition: background .12s, color .12s, transform .1s, border-color .12s;
+  min-height: 44px;
+  min-width: 78px;
+  padding: 0 10px;
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--rule);
+  box-shadow: 3px 3px 0 var(--rule);
+  font: 700 11.5px/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease, color 0.1s ease;
 }
-.vote-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.vote-btn.tap { transform: scale(0.94); background: var(--accent); color: var(--accent-ink); }
-.row.yours .vote-btn { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.evict .vote-btn { border-color: rgba(239, 68, 68, 0.5); }
-.evict .vote-btn:hover, .evict .row.yours .vote-btn { background: var(--danger); border-color: var(--danger); color: #fff; }
+.vote-btn:hover, .vote-btn:focus-visible {
+  background: var(--yellow);
+  outline: none;
+}
+.vote-btn:active, .vote-btn.tap {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--rule);
+  background: var(--ink);
+  color: var(--yellow);
+}
+.row.leader .vote-btn {
+  background: var(--red);
+  color: var(--white);
+}
+.row.yours .vote-btn {
+  background: var(--ink);
+  color: var(--yellow);
+}
+.evict .row.leader .vote-btn { background: var(--red); color: var(--white); }
 
-/* Share / Challenge card */
-.share-box {
-  margin: 16px 0; background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 14px; text-align: center;
+/* ---- Newspaper Cut-Out Coupon Share Strip ---- */
+.share-coupon {
+  margin: 22px 0;
+  padding: 14px 12px;
+  background: var(--white);
+  border: 2px dashed var(--rule);
 }
-.share-title { font-size: 13px; font-weight: 800; margin: 0 0 10px; color: var(--ink); }
-.share-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.share-title {
+  margin: 0 0 10px;
+  font: 700 12px/1.35 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.share-btns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
 .sbtn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 42px; padding: 8px 6px; border-radius: 10px;
-  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
-  font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 6px;
+  border: 2px solid var(--rule);
+  box-shadow: 2px 2px 0 var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
-.sbtn.wa { border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
-.sbtn.x { border-color: rgba(244, 244, 246, 0.35); color: var(--ink); }
-.sbtn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.sbtn:hover { background: var(--yellow); }
+.sbtn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--rule); }
+.sbtn.primary { background: var(--ink); color: var(--paper); }
+.sbtn.primary:hover { background: var(--red); color: var(--white); }
 
-/* Head-to-head battles */
-.battle-list { display: grid; gap: 12px; }
+/* ---- Versus Print Posters ---- */
+.battle-list { display: grid; gap: 18px; }
 .battle-card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+  background: var(--white);
+  border: 2.5px solid var(--rule);
+  box-shadow: 4px 4px 0 var(--rule);
 }
 .battle-label {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--accent);
-  text-transform: uppercase; text-align: center; margin-bottom: 10px;
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 7px 10px;
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
 }
-.battle-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+.battle-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  position: relative;
+}
 .fighter {
-  background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
-  padding: 10px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
-.fighter img { width: 62px; height: 72px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); }
-.fighter-name { font-size: 13px; font-weight: 800; }
-.fighter-hi { font-size: 11px; color: var(--muted); }
-.fighter-pct { font-size: 13px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
-.vs-badge { font-size: 12px; font-weight: 900; color: var(--dim); }
-.battle-bar { margin-top: 10px; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; display: flex; }
-.battle-bar-l { background: var(--accent); height: 100%; transition: width .25s; }
-.battle-bar-r { background: #38bdf8; height: 100%; transition: width .25s; }
+.fighter img {
+  width: 72px;
+  height: 84px;
+  object-fit: cover;
+  border: 2px solid var(--rule);
+}
+.fighter-name { font: 700 14px/1.15 var(--font-body); }
+.fighter-hi { font: 500 11.5px/1.1 var(--font-body); color: var(--ink-soft); }
+.fighter-pct {
+  font: 700 12px/1 var(--font-mono);
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+.vs-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 2px solid var(--rule);
+  border-right: 2px solid var(--rule);
+  background: var(--paper-2);
+  padding: 0 6px;
+}
+.vs-badge {
+  background: var(--red);
+  color: var(--white);
+  border: 2px solid var(--rule);
+  padding: 4px 5px;
+  font: 400 18px/1 var(--font-display);
+  transform: rotate(-6deg);
+}
+.battle-bar {
+  height: 10px;
+  border-top: 2px solid var(--rule);
+  background: var(--paper-2);
+  display: flex;
+}
+.battle-bar-l { background: var(--red); height: 100%; transition: width 0.25s ease; }
+.battle-bar-r { background: var(--ink); height: 100%; transition: width 0.25s ease; }
 
-/* Standings / results card */
+/* ---- Results Poster ---- */
 .results-canvas-wrap { text-align: center; margin: 14px 0; }
-#share-canvas { width: 100%; max-width: 340px; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+#share-canvas {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border: 3px solid var(--rule);
+  box-shadow: 5px 5px 0 var(--rule);
+}
 
-/* Mobile-safe Ad slots (NO 728x90!) */
-.ad-wrap { margin: 16px auto; max-width: 360px; width: 100%; }
+/* ---- Print-Integrated Ad Slots (NO dashed dark boxes!) ---- */
+.ad-wrap { margin: 14px auto; max-width: 360px; width: 100%; }
 .ad-label {
-  font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim);
-  text-align: center; margin-bottom: 4px;
+  font: 600 9px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 3px;
+  text-align: center;
 }
 .ad-slot {
-  display: flex; align-items: center; justify-content: center; width: 100%;
-  border: 1px dashed #343446; border-radius: 10px; background: rgba(24, 24, 34, 0.65);
-  overflow: hidden; min-height: 54px; color: var(--dim); font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border: 1px solid var(--rule-light);
+  background: var(--paper-2);
+  overflow: hidden;
+  min-height: 52px;
 }
-.ad-slot.ad-320x50 { min-height: 54px; }
-.ad-slot.ad-300x250 { min-height: 254px; }
-.ad-slot.ad-native { min-height: 110px; }
+.ad-slot.ad-320x50 { min-height: 52px; }
+.ad-slot.ad-300x250 { min-height: 252px; }
+.ad-slot.ad-native { min-height: 100px; }
 .ad-slot iframe { max-width: 100%; border: 0; }
 .ad-wrap[data-dev-hidden="1"] { display: none; }
 
+/* ---- Editorial Footnote / About ---- */
 .seo-copy, .about-card {
-  margin-top: 22px; background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 16px; color: var(--muted); font-size: 13px; line-height: 1.6;
+  margin-top: 22px;
+  padding: 14px 0 0;
+  border-top: 3px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
 }
-.seo-copy h2, .about-card h2 { font-size: 15px; color: var(--ink); margin: 0 0 8px; }
+.seo-copy h2, .about-card h2 {
+  font: 400 22px/1.1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 10px 0 6px;
+}
 .seo-copy p, .about-card p { margin: 0 0 10px; }
-.seo-copy p:last-child, .about-card p:last-child { margin-bottom: 0; }
 
 footer {
-  max-width: 720px; margin: 24px auto 0; padding: 16px 14px 36px;
-  border-top: 1px solid var(--line); text-align: center; font-size: 12px; color: var(--dim);
+  max-width: 760px;
+  margin: 12px auto 0;
+  padding: 14px 12px 34px;
+  border-top: 3px double var(--rule);
+  font: 600 11px/1.5 var(--font-mono);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-align: center;
 }
-.footer-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
-.footer-links a { color: var(--muted); text-decoration: underline; }
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.footer-links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 .toast {
-  position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 14px);
-  padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg);
-  font-size: 13px; font-weight: 800; opacity: 0; pointer-events: none; transition: .18s; z-index: 40;
-  max-width: calc(100vw - 28px); text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 14px);
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--yellow);
+  border: 2px solid var(--yellow);
+  font: 700 12px/1.2 var(--font-mono);
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 40;
+  max-width: calc(100vw - 24px);
+  text-align: center;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-@media (max-width: 390px) {
-  .row { grid-template-columns: 24px 42px 1fr auto; gap: 8px; padding: 11px 10px; }
-  .row img { width: 42px; height: 50px; }
-  .name { font-size: 13px; }
-  .vote-btn { padding: 0 9px; font-size: 11px; }
-  .share-btns { grid-template-columns: 1fr; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
 }
 
-.blogger-posts{max-width:720px;margin:20px auto;padding:0 14px;color:var(--ink)}
-.blogger-posts article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+@media (max-width: 400px) {
+  .row {
+    grid-template-columns: 26px 48px 1fr auto;
+    gap: 8px;
+    padding: 10px 4px;
+  }
+  .row img { width: 48px; height: 56px; }
+  .name { font-size: 14.5px; }
+  .vote-btn { min-width: 68px; padding: 0 7px; font-size: 10.5px; }
+  .share-btns { grid-template-columns: 1fr; }
+  .mast-tag { display: none; }
+}
+
+.blogger-posts{max-width:760px;margin:20px auto;padding:0 12px;color:var(--ink)}
+.blogger-posts article{background:var(--white);border:2px solid var(--rule);padding:16px;margin-bottom:14px}
 ]]></b:skin>
 </head>
 <body data-event='lockupp-s2' data-page='vote'>
-<div class='topbar'>
-  <div class='topbar-inner'>
-    <a class='brand' href='/'><span class='brand-dot'></span><span>Fans ka Kalesh</span></a>
-    <button class='lang-btn' id='lang-toggle' type='button'>हिंदी</button>
+<div class='masthead'>
+  <div class='mast-top'>
+    <span class='mast-left'>VOL. 02 · IST <span class='mast-stamp'>UNOFFICIAL</span></span>
+    <button class='lang-btn' id='lang-toggle' type='button'>हिं</button>
+  </div>
+  <div class='mast-brand-row'>
+    <a class='mast-brand' href='/'>Kalesh Patrika</a>
+    <span class='mast-tag'>Not Netflix · Fan Ballot</span>
+  </div>
+  <div class='ticker'>
+    <span>PREMIERE IN <strong class='ticker-accent' id='countdown'>--D --H --M</strong></span>
+    <span><strong id='total-votes'>0</strong> BALLOTS CAST</span>
   </div>
 </div>
 <div class="ad-wrap" data-slot="ad-top"><div class="ad-label">Advertisement</div><div class="ad-slot ad-320x50" id="ad-top"><script>//<![CDATA[
@@ -277,30 +624,26 @@ if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var atOptions={'key':'
 //]]></script></div></div>
 <b:if cond='data:view.isHomepage'>
 <main class='wrap'>
-  <div class='disclaimer-bar'><strong>UNOFFICIAL FAN POLL</strong> · Not affiliated with Netflix · Pre-premiere rumor shortlist</div>
   <header class='hero'>
     <div class='kicker'>CONTROL YA KALESH · PREMIERES 16 JAN 2027</div>
     <h1 id='page-title'>Most Wanted Inmate</h1>
     <p class='sub'>Unofficial pre-premiere rumor poll · Tap +1 to push your favourite to #1</p>
   </header>
-  <div class='pulse-grid'>
-    <div class='pulse-card'><div class='pulse-label'>Premiere Countdown</div><div class='pulse-val accent' id='countdown'>--d --h --m</div></div>
-    <div class='pulse-card'><div class='pulse-label'>Total Live Votes</div><div class='pulse-val' id='total-votes'>0</div></div>
-  </div>
-  <div class='momentum' id='momentum'>Loading live standings…</div>
+  <div class='lead-line' id='momentum'>Loading live ballot…</div>
   <div class='status-banner' hidden='hidden' id='status-banner'></div>
-  <section aria-label='Live leaderboard' class='board' id='board'></section>
+  <div class='board-head'><span>NO. · Dossier</span><span>Cast Ballot</span></div>
+  <section aria-label='Live ballot' class='board' id='board'></section>
   <div class="ad-wrap" data-slot="ad-native"><div class="ad-label">Sponsored</div><div class="ad-slot ad-native" id="ad-native"><div id="container-a1ef3dfe3e51221c1c2955f82f88e561"></div><script>//<![CDATA[
 if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='https://bicea.org/21/a1ef3dfe3e51221c1c2955f82f88e561';document.currentScript.parentNode.appendChild(s);}
 //]]></script></div></div>
   <div class="ad-wrap" data-slot="ad-mid"><div class="ad-label">Advertisement</div><div class="ad-slot ad-300x250" id="ad-mid"><script>//<![CDATA[
 if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var atOptions={'key':'6c54f34e490b66c9503583c5b24abe5b','format':'iframe','height':250,'width':300,'params':{}};document.write('<scr'+'ipt data-cfasync="false" src="https://bicea.org/22/6c54f34e490b66c9503583c5b24abe5b"></scr'+'ipt>');}
 //]]></script></div></div>
-  <section class='share-box'>
-    <p class='share-title' id='share-title'>Share with your fan club to push your pick #1</p>
+  <section class='share-coupon'>
+    <p class='share-title' id='share-title'>Send this ballot to your fan club</p>
     <div class='share-btns'>
-      <a class='sbtn wa' id='share-wa' rel='noopener noreferrer' target='_blank'>WhatsApp</a>
-      <a class='sbtn x' id='share-x' rel='noopener noreferrer' target='_blank'>Post on X</a>
+      <a class='sbtn' id='share-wa' rel='noopener noreferrer' target='_blank'>WhatsApp</a>
+      <a class='sbtn' id='share-x' rel='noopener noreferrer' target='_blank'>Post on X</a>
       <button class='sbtn primary' id='share-copy' type='button'>Copy Link</button>
     </div>
   </section>
@@ -315,7 +658,7 @@ if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var atOptions={'key':'
 <footer><div>Unofficial entertainment fan poll for Lock Upp 2: Control Ya Kalesh.</div></footer>
 <div aria-live='polite' class='toast' id='toast' role='status'></div>
 <script>//<![CDATA[
-window.POLL_CONFIG = {"siteName":"Lock Upp 2 · Fans ka Kalesh","shortName":"Fans ka Kalesh","tagline":"Unofficial Fan Poll · Control Ya Kalesh","premiereIso":"2027-01-16T00:00:00+05:30","premiereLabel":"16 Jan 2027 (Netflix)","defaultEvent":"lockupp-s2","contestants":[{"id":"faisu","name":"Mr Faisu","hi":"मिस्टर फैसू","role":"Digital Star","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/faisu.webp","accent":"#f59e0b"},{"id":"uorfi","name":"Uorfi Javed","hi":"उर्फी जावेद","role":"Fashion & Drama","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/uorfi.webp","accent":"#ec4899"},{"id":"rajat","name":"Rajat Dalal","hi":"रजत दलाल","role":"Fitness / Kalesh","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/rajat.webp","accent":"#ef4444"},{"id":"abhishek","name":"Abhishek Malhan","hi":"अभिषेक मल्हन","role":"Fukra Insaan","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/abhishek.webp","accent":"#38bdf8"},{"id":"siwet","name":"Siwet Tomar","hi":"सिवेट तोमर","role":"Roadies Fame","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/siwet.webp","accent":"#a855f7"},{"id":"avinash","name":"Avinash Mishra","hi":"अविनाश मिश्रा","role":"TV & Reality","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/avinash.webp","accent":"#10b981"},{"id":"rakhi","name":"Rakhi Sawant","hi":"राखी सावंत","role":"Kalesh Queen","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/rakhi.webp","accent":"#fb923c"},{"id":"kashish","name":"Kashish Kapoor","hi":"कशिश कपूर","role":"Splitsvilla Fame","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/kashish.webp","accent":"#f43f5e"}],"events":{"lockupp-s2":{"slug":"lockupp-s2","title":"Most Wanted Inmate","titleHi":"किसे जेल में देखना है?","subtitle":"Pre-premiere rumor poll · Tap +1 to push your pick to #1","cta":"Vote +1","ctaHi":"सपोर्ट +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]},"lockupp-s2-evict":{"slug":"lockupp-s2-evict","title":"First Lock-Out Prediction","titleHi":"पहला लॉक-आउट किसका?","subtitle":"Who gets eliminated FIRST in Week 1? Cast your prediction.","cta":"Lock Out +1","ctaHi":"लॉक आउट +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]},"lockupp-s2-battle":{"slug":"lockupp-s2-battle","title":"Head-to-Head Kalesh Battles","titleHi":"आमने-सामने कलेश","subtitle":"Pick who dominates each rivalry matchup inside the lock upp.","cta":"Back +1","ctaHi":"जिताओ +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]}},"battles":[{"id":"b1","label":"Kalesh Clash","left":"rajat","right":"siwet"},{"id":"b2","label":"Drama Royalty","left":"uorfi","right":"rakhi"},{"id":"b3","label":"Creator War","left":"faisu","right":"abhishek"},{"id":"b4","label":"Reality Showdown","left":"avinash","right":"kashish"}],"hashtags":"#LockUpp2 #LockUppControlYaKalesh #LockUpp #Kalesh"};
+window.POLL_CONFIG = {"siteName":"Lock Upp 2 · Fans ka Kalesh","shortName":"Fans ka Kalesh","tagline":"Unofficial Fan Poll · Control Ya Kalesh","premiereIso":"2027-01-16T00:00:00+05:30","premiereLabel":"16 Jan 2027 (Netflix)","defaultEvent":"lockupp-s2","contestants":[{"id":"faisu","name":"Mr Faisu","hi":"मिस्टर फैसू","role":"Digital Star","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/faisu.webp?v=2","accent":"#f59e0b"},{"id":"uorfi","name":"Uorfi Javed","hi":"उर्फी जावेद","role":"Fashion & Drama","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/uorfi.webp?v=2","accent":"#ec4899"},{"id":"rajat","name":"Rajat Dalal","hi":"रजत दलाल","role":"Fitness / Kalesh","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/rajat.webp?v=2","accent":"#ef4444"},{"id":"abhishek","name":"Abhishek Malhan","hi":"अभिषेक मल्हन","role":"Fukra Insaan","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/abhishek.webp?v=2","accent":"#38bdf8"},{"id":"siwet","name":"Siwet Tomar","hi":"सिवेट तोमर","role":"Roadies Fame","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/siwet.webp?v=2","accent":"#a855f7"},{"id":"avinash","name":"Avinash Mishra","hi":"अविनाश मिश्रा","role":"TV & Reality","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/avinash.webp?v=2","accent":"#10b981"},{"id":"rakhi","name":"Rakhi Sawant","hi":"राखी सावंत","role":"Kalesh Queen","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/rakhi.webp?v=2","accent":"#fb923c"},{"id":"kashish","name":"Kashish Kapoor","hi":"कशिश कपूर","role":"Splitsvilla Fame","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/kashish.webp?v=2","accent":"#f43f5e"}],"events":{"lockupp-s2":{"slug":"lockupp-s2","title":"Most Wanted Inmate","titleHi":"किसे जेल में देखना है?","subtitle":"Pre-premiere rumor poll · Tap +1 to push your pick to #1","cta":"Vote +1","ctaHi":"सपोर्ट +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]},"lockupp-s2-evict":{"slug":"lockupp-s2-evict","title":"First Lock-Out Prediction","titleHi":"पहला लॉक-आउट किसका?","subtitle":"Who gets eliminated FIRST in Week 1? Cast your prediction.","cta":"Lock Out +1","ctaHi":"लॉक आउट +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]},"lockupp-s2-battle":{"slug":"lockupp-s2-battle","title":"Head-to-Head Kalesh Battles","titleHi":"आमने-सामने कलेश","subtitle":"Pick who dominates each rivalry matchup inside the lock upp.","cta":"Back +1","ctaHi":"जिताओ +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]}},"battles":[{"id":"b1","label":"Kalesh Clash","left":"rajat","right":"siwet"},{"id":"b2","label":"Drama Royalty","left":"uorfi","right":"rakhi"},{"id":"b3","label":"Creator War","left":"faisu","right":"abhishek"},{"id":"b4","label":"Reality Showdown","left":"avinash","right":"kashish"}],"hashtags":"#LockUpp2 #LockUppControlYaKalesh #LockUpp #Kalesh"};
 window.POLL_API_BASE = "";
 window.POLL_SHARE_URL = "https://lockupp2-vote.onrender.com/";
 (function () {
@@ -487,19 +830,18 @@ window.POLL_SHARE_URL = "https://lockupp2-vote.onrender.com/";
     if (!node) return;
     const diff = PREMIERE_MS - Date.now();
     if (diff <= 0) {
-      node.textContent = lang === "hi" ? "शो शुरू!" : "LIVE NOW";
+      node.textContent = lang === "hi" ? "शो शुरू" : "AIRING NOW";
       return;
     }
     const d = Math.floor(diff / 86_400_000);
     const h = Math.floor((diff % 86_400_000) / 3_600_000);
     const m = Math.floor((diff % 3_600_000) / 60_000);
-    const s = Math.floor((diff % 60_000) / 1000);
-    node.textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+    node.textContent = `${d}D ${String(h).padStart(2, "0")}H ${String(m).padStart(2, "0")}M`;
   }
 
   function updateLangUI() {
     const btn = document.getElementById("lang-toggle");
-    if (btn) btn.textContent = lang === "hi" ? "English" : "हिंदी";
+    if (btn) btn.textContent = lang === "hi" ? "EN" : "हिं";
     const h1 = document.getElementById("page-title");
     if (h1 && EV_CFG.title && EV_CFG.titleHi) h1.textContent = lang === "hi" ? EV_CFG.titleHi : EV_CFG.title;
     const ctaText = lang === "hi" ? (EV_CFG.ctaHi || EV_CFG.cta) : EV_CFG.cta;
@@ -738,12 +1080,12 @@ window.POLL_SHARE_URL = "https://lockupp2-vote.onrender.com/";
     const row = el("div", "row");
     row.dataset.rowId = c.id;
 
-    const rank = el("div", "rank", "#1");
+    const rank = el("div", "rank", "01");
     const img = document.createElement("img");
     img.src = c.photo;
     img.alt = c.name;
-    img.width = 46;
-    img.height = 54;
+    img.width = 54;
+    img.height = 63;
     img.loading = "lazy";
     img.decoding = "async";
 
@@ -751,21 +1093,22 @@ window.POLL_SHARE_URL = "https://lockupp2-vote.onrender.com/";
     const nameLine = el("div", "name-line");
     const name = el("span", "name", c.name);
     const hi = el("span", "hi-name", c.hi || "");
-    const statusTag = el("span", "tag-rumor", c.status || "Rumored");
     const pill = el("span", "pill", "");
     pill.hidden = true;
-    nameLine.append(name, hi, statusTag, pill);
+    nameLine.append(name, hi, pill);
+
+    const roleLine = el("div", "role-line", `${c.role || "Contestant"} · ${c.status || "Rumored"}`);
 
     const meta = el("div", "meta-line");
     const countB = el("b", "", "0");
-    const metaRest = document.createTextNode(" votes");
+    const metaRest = document.createTextNode(" votes · 0.0%");
     meta.append(countB, metaRest);
 
     const track = el("div", "bar-track");
     const fill = el("div", "bar-fill");
     fill.style.width = "0%";
     track.appendChild(fill);
-    info.append(nameLine, meta, track);
+    info.append(nameLine, roleLine, meta, track);
 
     const btn = el("button", "vote-btn", lang === "hi" ? (EV_CFG.ctaHi || EV_CFG.cta) : EV_CFG.cta);
     btn.type = "button";
@@ -805,7 +1148,7 @@ window.POLL_SHARE_URL = "https://lockupp2-vote.onrender.com/";
       const movedUp = orderChanged && i < oldRank;
 
       refs.row.className = `row${i === 0 ? " leader" : ""}${n ? " yours" : ""}${movedUp ? " moved-up" : ""}`;
-      refs.rank.textContent = `#${i + 1}`;
+      refs.rank.textContent = String(i + 1).padStart(2, "0");
       if (n) { refs.pill.hidden = false; refs.pill.textContent = `+${n}`; }
       else { refs.pill.hidden = true; }
       refs.countB.textContent = c.votes.toLocaleString("en-IN");
@@ -904,7 +1247,9 @@ window.POLL_SHARE_URL = "https://lockupp2-vote.onrender.com/";
         return side;
       };
 
-      grid.append(makeSide(l, lv, lp), el("div", "vs-badge", "VS"), makeSide(r, rv, rp));
+      const vsCol = el("div", "vs-col");
+      vsCol.appendChild(el("div", "vs-badge", "VS"));
+      grid.append(makeSide(l, lv, lp), vsCol, makeSide(r, rv, rp));
       card.appendChild(grid);
       const bar = el("div", "battle-bar");
       const bl = el("div", "battle-bar-l"); bl.style.width = `${lp}%`;
@@ -928,80 +1273,103 @@ window.POLL_SHARE_URL = "https://lockupp2-vote.onrender.com/";
     const W = 1080, H = 1350;
     canvas.width = W; canvas.height = H;
 
-    // Background gradient
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#1c1410");
-    bg.addColorStop(0.5, "#111118");
-    bg.addColorStop(1, "#0b0b10");
-    ctx.fillStyle = bg;
+    // Warm newsprint background
+    ctx.fillStyle = "#f3efe6";
     ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(17,16,14,0.06)";
+    for (let y = 12; y < H; y += 22) {
+      for (let x = 12; x < W; x += 22) ctx.fillRect(x, y, 2, 2);
+    }
 
-    // Subtle jail bars
-    ctx.fillStyle = "rgba(245,158,11,0.06)";
-    for (let x = 60; x < W; x += 120) ctx.fillRect(x, 0, 14, H);
+    // Double broadsheet frame
+    ctx.strokeStyle = "#11100e";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+    ctx.lineWidth = 3;
+    ctx.strokeRect(40, 40, W - 80, H - 80);
 
-    // Accent bar
-    ctx.fillStyle = "#f59e0b";
-    ctx.fillRect(0, 0, W, 18);
+    // Top masthead bar
+    ctx.fillStyle = "#11100e";
+    ctx.fillRect(40, 40, W - 80, 90);
+    ctx.fillStyle = "#f3efe6";
+    ctx.font = "900 44px Anton, Impact, sans-serif";
+    ctx.fillText("KALESH PATRIKA", 72, 102);
+    ctx.fillStyle = "#ffe500";
+    ctx.font = "700 24px 'IBM Plex Mono', monospace";
+    ctx.textAlign = "right";
+    ctx.fillText("UNOFFICIAL FAN BALLOT", W - 72, 95);
+    ctx.textAlign = "left";
 
-    // Header
-    ctx.fillStyle = "#f59e0b";
-    ctx.font = "800 32px Inter, system-ui, sans-serif";
-    ctx.fillText("UNOFFICIAL LIVE FAN POLL", 80, 118);
-    ctx.fillStyle = "#f4f4f6";
-    ctx.font = "900 76px Inter, system-ui, sans-serif";
-    ctx.fillText("LOCK UPP 2", 80, 210);
-    ctx.fillStyle = "#a1a1b5";
-    ctx.font = "600 36px Inter, system-ui, sans-serif";
-    ctx.fillText("Control Ya Kalesh · Top 5 Live Standings", 80, 268);
+    // Headline
+    ctx.fillStyle = "#c4161c";
+    ctx.font = "700 24px 'IBM Plex Mono', monospace";
+    ctx.fillText("LOCK UPP 2: CONTROL YA KALESH", 76, 190);
+    ctx.fillStyle = "#11100e";
+    ctx.font = "900 84px Anton, Impact, sans-serif";
+    ctx.fillText("TOP 5 STANDINGS", 76, 276);
+    ctx.fillStyle = "#11100e";
+    ctx.fillRect(76, 298, W - 152, 6);
 
-    // Bars for Top 5
     const top5 = rows.slice(0, 5);
     const maxV = Math.max(1, top5[0] ? top5[0].votes : 1);
     top5.forEach((c, i) => {
-      const y = 360 + i * 162;
-      ctx.fillStyle = i === 0 ? "rgba(245,158,11,0.16)" : "rgba(24,24,34,0.92)";
-      ctx.strokeStyle = i === 0 ? "#f59e0b" : "#2f2f40";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(72, y, W - 144, 134, 22);
-      ctx.fill();
-      ctx.stroke();
+      const y = 336 + i * 162;
+      ctx.fillStyle = i === 0 ? "#fff8c4" : "#fcfaf4";
+      ctx.fillRect(76, y, W - 152, 138);
+      ctx.strokeStyle = "#11100e";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(76, y, W - 152, 138);
+      // Hard offset stamp shadow
+      ctx.fillStyle = "#11100e";
+      ctx.fillRect(84, y + 138, W - 152, 8);
+      ctx.fillRect(W - 76, y + 8, 8, 138);
 
-      ctx.fillStyle = i === 0 ? "#f59e0b" : "#76768c";
-      ctx.font = "900 44px Inter, system-ui, sans-serif";
-      ctx.fillText(`#${i + 1}`, 108, y + 66);
+      ctx.fillStyle = i === 0 ? "#c4161c" : "#4e493f";
+      ctx.font = "900 58px Anton, Impact, sans-serif";
+      ctx.fillText(String(i + 1).padStart(2, "0"), 104, y + 88);
 
-      ctx.fillStyle = "#f4f4f6";
-      ctx.font = "800 40px Inter, system-ui, sans-serif";
-      ctx.fillText(c.name, 200, y + 60);
+      ctx.fillStyle = "#11100e";
+      ctx.font = "700 44px 'Space Grotesk', system-ui, sans-serif";
+      ctx.fillText(c.name, 198, y + 62);
 
       const pct = total > 0 ? ((c.votes / total) * 100).toFixed(1) : "0.0";
-      ctx.fillStyle = "#f59e0b";
-      ctx.font = "800 32px Inter, system-ui, sans-serif";
+      ctx.fillStyle = i === 0 ? "#c4161c" : "#11100e";
+      ctx.font = "700 32px 'IBM Plex Mono', monospace";
       ctx.textAlign = "right";
       ctx.fillText(`${pct}%`, W - 108, y + 58);
-      ctx.fillStyle = "#a1a1b5";
-      ctx.font = "600 26px Inter, system-ui, sans-serif";
-      ctx.fillText(`${c.votes.toLocaleString("en-IN")} votes`, W - 108, y + 96);
+      ctx.fillStyle = "#4e493f";
+      ctx.font = "600 22px 'IBM Plex Mono', monospace";
+      ctx.fillText(`${c.votes.toLocaleString("en-IN")} VOTES`, W - 108, y + 94);
       ctx.textAlign = "left";
 
-      // Bar
-      const bx = 200, bw = W - 430;
-      ctx.fillStyle = "#262636";
-      ctx.fillRect(bx, y + 86, bw, 16);
-      ctx.fillStyle = i === 0 ? "#f59e0b" : (c.accent || "#38bdf8");
-      ctx.fillRect(bx, y + 86, bw * (total > 0 ? c.votes / maxV : 0), 16);
+      // Sharp bar
+      const bx = 198, bw = W - 450;
+      ctx.fillStyle = "#e7e0d2";
+      ctx.fillRect(bx, y + 88, bw, 20);
+      ctx.strokeStyle = "#11100e";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx, y + 88, bw, 20);
+      if (total > 0 && c.votes > 0) {
+        ctx.fillStyle = i === 0 ? "#c4161c" : "#11100e";
+        ctx.fillRect(bx, y + 88, bw * (c.votes / maxV), 20);
+      }
     });
 
-    // Footer
+    // Footer tear-sheet strip
     const ist = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-    ctx.fillStyle = "#76768c";
-    ctx.font = "600 28px Inter, system-ui, sans-serif";
-    ctx.fillText(`Updated: ${ist} IST  ·  Total Votes: ${total.toLocaleString("en-IN")}`, 80, 1220);
-    ctx.fillStyle = "#f59e0b";
-    ctx.font = "800 30px Inter, system-ui, sans-serif";
-    ctx.fillText(`Vote free: ${SHARE_URL.replace(/^https?:\/\//, "").replace(/\/$/, "")}`, 80, 1272);
+    ctx.fillStyle = "#ffe500";
+    ctx.fillRect(76, 1178, W - 152, 76);
+    ctx.strokeStyle = "#11100e";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(76, 1178, W - 152, 76);
+    ctx.fillStyle = "#11100e";
+    ctx.font = "700 28px 'IBM Plex Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(`VOTE: ${SHARE_URL.replace(/^https?:\/\//, "").replace(/\/$/, "")}`, W / 2, 1226);
+    ctx.fillStyle = "#4e493f";
+    ctx.font = "600 20px 'IBM Plex Mono', monospace";
+    ctx.fillText(`UPDATED ${ist.toUpperCase()} IST  ·  TOTAL ${total.toLocaleString("en-IN")} VOTES`, W / 2, 1286);
+    ctx.textAlign = "left";
     updateShareLinks();
   }
 
