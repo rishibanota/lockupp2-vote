@@ -11,9 +11,9 @@
 <meta content='website' property='og:type'/>
 <meta content='Lock Upp 2 · Control Ya Kalesh Live Fan Poll' property='og:title'/>
 <meta content='Tap +1 for Mr Faisu, Uorfi Javed, Rajat Dalal, Abhishek Malhan, Siwet, Avinash, Rakhi or Kashish!' property='og:description'/>
-<meta expr:content='&quot;https://lockupp2-vote.blogspot.com/assets/og-image.png&quot;' property='og:image'/>
+<meta expr:content='&quot;https://lockupp2-vote.onrender.com/assets/og-image.png&quot;' property='og:image'/>
 <meta content='summary_large_image' name='twitter:card'/>
-<meta expr:content='&quot;https://lockupp2-vote.blogspot.com/assets/og-image.png&quot;' name='twitter:image'/>
+<meta expr:content='&quot;https://lockupp2-vote.onrender.com/assets/og-image.png&quot;' name='twitter:image'/>
 
 <b:skin><![CDATA[
 :root {
@@ -272,7 +272,9 @@ footer {
     <button class='lang-btn' id='lang-toggle' type='button'>हिंदी</button>
   </div>
 </div>
-<div class='ad-wrap' data-slot='ad-top'><div class='ad-label'>Advertisement</div><div class='ad-slot ad-320x50' id='ad-top'>Ad slot ready</div></div>
+<div class="ad-wrap" data-slot="ad-top"><div class="ad-label">Advertisement</div><div class="ad-slot ad-320x50" id="ad-top"><script>//<![CDATA[
+if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var atOptions={'key':'ed18e0bf83afea3c55db222b96665f82','format':'iframe','height':50,'width':320,'params':{}};document.write('<scr'+'ipt data-cfasync="false" src="https://bicea.org/22/ed18e0bf83afea3c55db222b96665f82"></scr'+'ipt>');}
+//]]></script></div></div>
 <b:if cond='data:view.isHomepage'>
 <main class='wrap'>
   <div class='disclaimer-bar'><strong>UNOFFICIAL FAN POLL</strong> · Not affiliated with Netflix · Pre-premiere rumor shortlist</div>
@@ -288,8 +290,12 @@ footer {
   <div class='momentum' id='momentum'>Loading live standings…</div>
   <div class='status-banner' hidden='hidden' id='status-banner'></div>
   <section aria-label='Live leaderboard' class='board' id='board'></section>
-  <div class='ad-wrap' data-slot='ad-native'><div class='ad-label'>Sponsored</div><div class='ad-slot ad-native' id='ad-native'>Native ad slot ready</div></div>
-  <div class='ad-wrap' data-slot='ad-mid'><div class='ad-label'>Advertisement</div><div class='ad-slot ad-300x250' id='ad-mid'>Ad slot ready</div></div>
+  <div class="ad-wrap" data-slot="ad-native"><div class="ad-label">Sponsored</div><div class="ad-slot ad-native" id="ad-native"><div id="container-a1ef3dfe3e51221c1c2955f82f88e561"></div><script>//<![CDATA[
+if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='https://bicea.org/21/a1ef3dfe3e51221c1c2955f82f88e561';document.currentScript.parentNode.appendChild(s);}
+//]]></script></div></div>
+  <div class="ad-wrap" data-slot="ad-mid"><div class="ad-label">Advertisement</div><div class="ad-slot ad-300x250" id="ad-mid"><script>//<![CDATA[
+if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var atOptions={'key':'6c54f34e490b66c9503583c5b24abe5b','format':'iframe','height':250,'width':300,'params':{}};document.write('<scr'+'ipt data-cfasync="false" src="https://bicea.org/22/6c54f34e490b66c9503583c5b24abe5b"></scr'+'ipt>');}
+//]]></script></div></div>
   <section class='share-box'>
     <p class='share-title' id='share-title'>Share with your fan club to push your pick #1</p>
     <div class='share-btns'>
@@ -305,13 +311,13 @@ footer {
     <b:widget id='Blog1' locked='true' title='Updates' type='Blog' version='1'/>
   </b:section>
 </div>
-<div class='ad-wrap' data-slot='ad-bottom'><div class='ad-label'>Advertisement</div><div class='ad-slot ad-320x50' id='ad-bottom'>Ad slot ready</div></div>
+
 <footer><div>Unofficial entertainment fan poll for Lock Upp 2: Control Ya Kalesh.</div></footer>
 <div aria-live='polite' class='toast' id='toast' role='status'></div>
 <script>//<![CDATA[
-window.POLL_CONFIG = {"siteName":"Lock Upp 2 · Fans ka Kalesh","shortName":"Fans ka Kalesh","tagline":"Unofficial Fan Poll · Control Ya Kalesh","premiereIso":"2027-01-16T00:00:00+05:30","premiereLabel":"16 Jan 2027 (Netflix)","defaultEvent":"lockupp-s2","contestants":[{"id":"faisu","name":"Mr Faisu","hi":"मिस्टर फैसू","role":"Digital Star","status":"Rumored","photo":"https://lockupp2-vote.blogspot.com/assets/faisu.webp","accent":"#f59e0b"},{"id":"uorfi","name":"Uorfi Javed","hi":"उर्फी जावेद","role":"Fashion & Drama","status":"Rumored","photo":"https://lockupp2-vote.blogspot.com/assets/uorfi.webp","accent":"#ec4899"},{"id":"rajat","name":"Rajat Dalal","hi":"रजत दलाल","role":"Fitness / Kalesh","status":"Rumored","photo":"https://lockupp2-vote.blogspot.com/assets/rajat.webp","accent":"#ef4444"},{"id":"abhishek","name":"Abhishek Malhan","hi":"अभिषेक मल्हन","role":"Fukra Insaan","status":"Rumored","photo":"https://lockupp2-vote.blogspot.com/assets/abhishek.webp","accent":"#38bdf8"},{"id":"siwet","name":"Siwet Tomar","hi":"सिवेट तोमर","role":"Roadies Fame","status":"Rumored","photo":"https://lockupp2-vote.blogspot.com/assets/siwet.webp","accent":"#a855f7"},{"id":"avinash","name":"Avinash Mishra","hi":"अविनाश मिश्रा","role":"TV & Reality","status":"Rumored","photo":"https://lockupp2-vote.blogspot.com/assets/avinash.webp","accent":"#10b981"},{"id":"rakhi","name":"Rakhi Sawant","hi":"राखी सावंत","role":"Kalesh Queen","status":"Rumored","photo":"https://lockupp2-vote.blogspot.com/assets/rakhi.webp","accent":"#fb923c"},{"id":"kashish","name":"Kashish Kapoor","hi":"कशिश कपूर","role":"Splitsvilla Fame","status":"Rumored","photo":"https://lockupp2-vote.blogspot.com/assets/kashish.webp","accent":"#f43f5e"}],"events":{"lockupp-s2":{"slug":"lockupp-s2","title":"Most Wanted Inmate","titleHi":"किसे जेल में देखना है?","subtitle":"Pre-premiere rumor poll · Tap +1 to push your pick to #1","cta":"Vote +1","ctaHi":"सपोर्ट +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]},"lockupp-s2-evict":{"slug":"lockupp-s2-evict","title":"First Lock-Out Prediction","titleHi":"पहला लॉक-आउट किसका?","subtitle":"Who gets eliminated FIRST in Week 1? Cast your prediction.","cta":"Lock Out +1","ctaHi":"लॉक आउट +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]},"lockupp-s2-battle":{"slug":"lockupp-s2-battle","title":"Head-to-Head Kalesh Battles","titleHi":"आमने-सामने कलेश","subtitle":"Pick who dominates each rivalry matchup inside the lock upp.","cta":"Back +1","ctaHi":"जिताओ +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]}},"battles":[{"id":"b1","label":"Kalesh Clash","left":"rajat","right":"siwet"},{"id":"b2","label":"Drama Royalty","left":"uorfi","right":"rakhi"},{"id":"b3","label":"Creator War","left":"faisu","right":"abhishek"},{"id":"b4","label":"Reality Showdown","left":"avinash","right":"kashish"}],"hashtags":"#LockUpp2 #LockUppControlYaKalesh #LockUpp #Kalesh"};
+window.POLL_CONFIG = {"siteName":"Lock Upp 2 · Fans ka Kalesh","shortName":"Fans ka Kalesh","tagline":"Unofficial Fan Poll · Control Ya Kalesh","premiereIso":"2027-01-16T00:00:00+05:30","premiereLabel":"16 Jan 2027 (Netflix)","defaultEvent":"lockupp-s2","contestants":[{"id":"faisu","name":"Mr Faisu","hi":"मिस्टर फैसू","role":"Digital Star","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/faisu.webp","accent":"#f59e0b"},{"id":"uorfi","name":"Uorfi Javed","hi":"उर्फी जावेद","role":"Fashion & Drama","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/uorfi.webp","accent":"#ec4899"},{"id":"rajat","name":"Rajat Dalal","hi":"रजत दलाल","role":"Fitness / Kalesh","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/rajat.webp","accent":"#ef4444"},{"id":"abhishek","name":"Abhishek Malhan","hi":"अभिषेक मल्हन","role":"Fukra Insaan","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/abhishek.webp","accent":"#38bdf8"},{"id":"siwet","name":"Siwet Tomar","hi":"सिवेट तोमर","role":"Roadies Fame","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/siwet.webp","accent":"#a855f7"},{"id":"avinash","name":"Avinash Mishra","hi":"अविनाश मिश्रा","role":"TV & Reality","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/avinash.webp","accent":"#10b981"},{"id":"rakhi","name":"Rakhi Sawant","hi":"राखी सावंत","role":"Kalesh Queen","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/rakhi.webp","accent":"#fb923c"},{"id":"kashish","name":"Kashish Kapoor","hi":"कशिश कपूर","role":"Splitsvilla Fame","status":"Rumored","photo":"https://lockupp2-vote.onrender.com/assets/kashish.webp","accent":"#f43f5e"}],"events":{"lockupp-s2":{"slug":"lockupp-s2","title":"Most Wanted Inmate","titleHi":"किसे जेल में देखना है?","subtitle":"Pre-premiere rumor poll · Tap +1 to push your pick to #1","cta":"Vote +1","ctaHi":"सपोर्ट +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]},"lockupp-s2-evict":{"slug":"lockupp-s2-evict","title":"First Lock-Out Prediction","titleHi":"पहला लॉक-आउट किसका?","subtitle":"Who gets eliminated FIRST in Week 1? Cast your prediction.","cta":"Lock Out +1","ctaHi":"लॉक आउट +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]},"lockupp-s2-battle":{"slug":"lockupp-s2-battle","title":"Head-to-Head Kalesh Battles","titleHi":"आमने-सामने कलेश","subtitle":"Pick who dominates each rivalry matchup inside the lock upp.","cta":"Back +1","ctaHi":"जिताओ +1","ids":["faisu","uorfi","rajat","abhishek","siwet","avinash","rakhi","kashish"]}},"battles":[{"id":"b1","label":"Kalesh Clash","left":"rajat","right":"siwet"},{"id":"b2","label":"Drama Royalty","left":"uorfi","right":"rakhi"},{"id":"b3","label":"Creator War","left":"faisu","right":"abhishek"},{"id":"b4","label":"Reality Showdown","left":"avinash","right":"kashish"}],"hashtags":"#LockUpp2 #LockUppControlYaKalesh #LockUpp #Kalesh"};
 window.POLL_API_BASE = "";
-window.POLL_SHARE_URL = "https://lockupp2-vote.blogspot.com/";
+window.POLL_SHARE_URL = "https://lockupp2-vote.onrender.com/";
 (function () {
   "use strict";
 
@@ -1059,6 +1065,6 @@ window.POLL_SHARE_URL = "https://lockupp2-vote.blogspot.com/";
 })();
 
 //]]></script>
-
+<script data-cfasync='false' src='https://bicea.org/14/5dd70a7d5094d5190d1f730726527551'></script>
 </body>
 </html>

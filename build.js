@@ -24,21 +24,22 @@ const ADS = {
   socialBar: (process.env.ADSTERRA_SOCIAL_BAR || "").trim()
 };
 
-// Isolated iframe-doc pattern avoids global window.atOptions collisions across multiple banners!
-function isolatedBannerSlot(id, cls, key, src, width, height) {
-  if (!key || !src) {
-    return `<div class='ad-wrap' data-slot='${id}'><div class='ad-label'>Advertisement</div><div class='ad-slot ${cls}' id='${id}'>Ad slot ready</div></div>`;
-  }
+// Standard synchronous Adsterra snippet (preserves real location.href & referrer)
+// Note: each banner uses a distinct placement key; sequential sync execution avoids atOptions races.
+function bannerSlot(id, cls, key, src, width, height, isXml = false) {
+  if (!key || !src) return "";
   const safeSrc = src.replace(/"/g, "&quot;");
   const safeKey = key.replace(/[^a-f0-9]/gi, "");
-  return `<div class='ad-wrap' data-slot='${id}'><div class='ad-label'>Advertisement</div><div class='ad-slot ${cls}' id='${id}'><iframe title='Advertisement' width='${width}' height='${height}' scrolling='no' frameborder='0' style='width:${width}px;height:${height}px;border:0;overflow:hidden' srcdoc="&lt;body style='margin:0;overflow:hidden'&gt;&lt;script&gt;atOptions={'key':'${safeKey}','format':'iframe','height':${height},'width':${width},'params':{}};&lt;/script&gt;&lt;script data-cfasync='false' src='${safeSrc}'&gt;&lt;/script&gt;&lt;/body&gt;"></iframe></div></div>`;
+  const code = `if(!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)){var atOptions={'key':'${safeKey}','format':'iframe','height':${height},'width':${width},'params':{}};document.write('<scr'+'ipt data-cfasync="false" src="${safeSrc}"></scr'+'ipt>');}`;
+  const wrapped = isXml ? `//<![CDATA[\n${code}\n//]]>` : code;
+  return `<div class="ad-wrap" data-slot="${id}"><div class="ad-label">Advertisement</div><div class="ad-slot ${cls}" id="${id}"><script>${wrapped}</script></div></div>`;
 }
 
-function nativeSlot() {
-  if (!ADS.nativeKey || !ADS.nativeSrc) {
-    return `<div class='ad-wrap' data-slot='ad-native'><div class='ad-label'>Sponsored</div><div class='ad-slot ad-native' id='ad-native'>Native ad slot ready</div></div>`;
-  }
-  return `<div class='ad-wrap' data-slot='ad-native'><div class='ad-label'>Sponsored</div><div class='ad-slot ad-native' id='ad-native'><script async='async' data-cfasync='false' src='${ADS.nativeSrc}'></script><div id='container-${ADS.nativeKey}'></div></div></div>`;
+function nativeSlot(isXml = false) {
+  if (!ADS.nativeKey || !ADS.nativeSrc) return "";
+  const code = `if(!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)){var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='${ADS.nativeSrc}';document.currentScript.parentNode.appendChild(s);}`;
+  const wrapped = isXml ? `//<![CDATA[\n${code}\n//]]>` : code;
+  return `<div class="ad-wrap" data-slot="ad-native"><div class="ad-label">Sponsored</div><div class="ad-slot ad-native" id="ad-native"><div id="container-${ADS.nativeKey}"></div><script>${wrapped}</script></div></div>`;
 }
 
 function cfgForAssets(prefix) {
@@ -150,7 +151,7 @@ function pageMain(p) {
     </div>
   </section>`;
 
-  const midAds = `${nativeSlot()}${isolatedBannerSlot("ad-mid", "ad-300x250", ADS.mid300Key, ADS.mid300Src, 300, 250)}`;
+  const midAds = `${nativeSlot(false)}${bannerSlot("ad-mid", "ad-300x250", ADS.mid300Key, ADS.mid300Src, 300, 250, false)}`;
 
   if (p.key === "battle") {
     return `${pulse}<div class="status-banner" id="status-banner" hidden></div>
@@ -184,7 +185,7 @@ function pageMain(p) {
 function buildStaticPage(p) {
   const ogImg = `${ASSET_BASE}/assets/og-image.png`;
   const popTag = ADS.popunder ? `<script data-cfasync="false" src="${ADS.popunder}"></script>` : "";
-  const socialTag = ADS.socialBar ? `<script data-cfasync="false" src="${ADS.socialBar}"></script>` : "";
+  const socialTag = ADS.socialBar ? `<script>if(!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)){var sb=document.createElement('script');sb.setAttribute('data-cfasync','false');sb.src='${ADS.socialBar}';document.body.appendChild(sb);}</script>` : "";
   const inlinedCfg = JSON.stringify(cfgForAssets(p.prefix));
 
   const jsonLd = {
@@ -234,7 +235,7 @@ function buildStaticPage(p) {
     </div>
     <nav class="nav-tabs" aria-label="Poll sections">${navHtml(p.key, p.prefix)}</nav>
   </div>
-  ${isolatedBannerSlot("ad-top", "ad-320x50", ADS.top320, ADS.top320Src, 320, 50)}
+  ${bannerSlot("ad-top", "ad-320x50", ADS.top320, ADS.top320Src, 320, 50, false)}
   <main class="wrap">
     <div class="disclaimer-bar"><strong>UNOFFICIAL FAN POLL</strong> · Not affiliated with Netflix · Pre-premiere rumor shortlist</div>
     <header class="hero">
@@ -244,7 +245,7 @@ function buildStaticPage(p) {
     </header>
     ${pageMain(p)}
   </main>
-  ${isolatedBannerSlot("ad-bottom", "ad-320x50", ADS.bot320Key, ADS.bot320Src, 320, 50)}
+  ${bannerSlot("ad-bottom", "ad-320x50", ADS.bot320Key, ADS.bot320Src, 320, 50, false)}
   <footer>
     <div class="footer-links">
       <a href="${p.prefix || "./"}">Vote</a>
@@ -328,7 +329,7 @@ ${css}
     <button class='lang-btn' id='lang-toggle' type='button'>हिंदी</button>
   </div>
 </div>
-${isolatedBannerSlot("ad-top", "ad-320x50", ADS.top320, ADS.top320Src, 320, 50)}
+${bannerSlot("ad-top", "ad-320x50", ADS.top320, ADS.top320Src, 320, 50, true)}
 <b:if cond='data:view.isHomepage'>
 <main class='wrap'>
   <div class='disclaimer-bar'><strong>UNOFFICIAL FAN POLL</strong> · Not affiliated with Netflix · Pre-premiere rumor shortlist</div>
@@ -344,8 +345,8 @@ ${isolatedBannerSlot("ad-top", "ad-320x50", ADS.top320, ADS.top320Src, 320, 50)}
   <div class='momentum' id='momentum'>Loading live standings…</div>
   <div class='status-banner' hidden='hidden' id='status-banner'></div>
   <section aria-label='Live leaderboard' class='board' id='board'></section>
-  ${nativeSlot()}
-  ${isolatedBannerSlot("ad-mid", "ad-300x250", ADS.mid300Key, ADS.mid300Src, 300, 250)}
+  ${nativeSlot(true)}
+  ${bannerSlot("ad-mid", "ad-300x250", ADS.mid300Key, ADS.mid300Src, 300, 250, true)}
   <section class='share-box'>
     <p class='share-title' id='share-title'>Share with your fan club to push your pick #1</p>
     <div class='share-btns'>
@@ -361,7 +362,7 @@ ${isolatedBannerSlot("ad-top", "ad-320x50", ADS.top320, ADS.top320Src, 320, 50)}
     <b:widget id='Blog1' locked='true' title='Updates' type='Blog' version='1'/>
   </b:section>
 </div>
-${isolatedBannerSlot("ad-bottom", "ad-320x50", ADS.bot320Key, ADS.bot320Src, 320, 50)}
+${bannerSlot("ad-bottom", "ad-320x50", ADS.bot320Key, ADS.bot320Src, 320, 50, true)}
 <footer><div>Unofficial entertainment fan poll for Lock Upp 2: Control Ya Kalesh.</div></footer>
 <div aria-live='polite' class='toast' id='toast' role='status'></div>
 <script>//<![CDATA[
